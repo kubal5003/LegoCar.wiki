@@ -1,5 +1,3 @@
-# Motor Driver
-
 This is the most important part of the whole build. It does three things:
 * provides your Arduino & Bluetooth with power
 * controls motor
