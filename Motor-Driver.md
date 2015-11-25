@@ -28,3 +28,13 @@ One of them controls the speed (in case of motor) and the angle (in case of serv
 PWM stands for [Pulse Width Modulation](https://en.wikipedia.org/wiki/Pulse-width_modulation). It sounds complicated, but is really not. We are going to send signal 1 for some time and 0 for some time and repeat. Depending on how long we are sending "1" and how long we are sending "0" we are changing the **duty cycle**. Duty cycle 50% means we are sending 1 for X milliseconds and 0 for another X milliseconds. I.e. 1 for 5ms and 0 for another 5ms. X drives another important parameter of PWM - frequency. The lower the X the bigger the frequency. If X = 5ms then our whole cycle takes 10ms which is 1/100 of a second. This means that frequency is 100Hz.
 
 Arduino can handle PWM natively on some pins, but setting the right frequency is a little bit complicated. Since PWM is "just" setting ones and zeroes on a PIN for a given amount of time we are going to use a special library (PWM.h) that handles this very well and lets us have more control over the frequency. For the engine we do not really care about the frequency so we'll stick to the default analogWrite. The servo requires exactly 1150 Hz and that's why we need the library. 
+
+The other two pins (remember we were talking about 3 pins?) are much simpler. They control the direction for the motor and the servo. We have four of them (two pairs) - IN1 & IN2 for the Motor and IN3 & IN4 for Servo.
+
+It goes like this:
+* 0 & 0 - power off
+* 1 & 0 - "forward" (or left)
+* 0 & 1 - "reverse" (or right)
+* 1 & 1 - not sure
+
+The terms forward, reverse, left, right are stipulated. The exact meaning is dependent also on the wiring and point of reference.
